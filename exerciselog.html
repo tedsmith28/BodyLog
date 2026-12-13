@@ -1,16 +1,22 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
+    <!-- Adjusts layout of screen for various sizes. -->
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>BodyLog | Exercise Log</title>
 
+    <!-- Loads CSS and runs JavaScript after HTML is loaded. -->
     <link rel="stylesheet" href="CSS/styles.css">
     <script src="JS/logs.js" defer></script>
 </head>
+
+<!-- Identifies this as the exercise log for the shared JS file. -->
 <body data-log="exercises">
     <header>
         <h1>BodyLog</h1>
+
+        <!-- Navigation links for each page. -->
         <nav>
             <a href="index.html">Dashboard</a>
             <a href="foodlog.html">Food Log</a>
@@ -19,19 +25,23 @@
         </nav>
     </header>
     <main>
-            <h2>Exercise Log</h2>
-            <p>Log your exercise for the selected date.</p>
+        <h2>Exercise Log</h2>
+        <p>Log your exercise for the selected date.</p>
 
-            <form id="logForm" class="log-form">
-                <label for="entryDate">Select a Date:</label>
-                <input type="date" id="entryDate" required>
+        <!-- Form used to add or edit an entry. -->
+        <form id="logForm" class="log-form">
+            <!-- Requires a date and description. -->
+            <label for="entryDate">Select a Date:</label>
+            <input type="date" id="entryDate" required>
 
-                <label for="entryDescription">Description of Exercise:</label>
-                <input type="text" id="entryDescription" required>
+            <label for="entryDescription">Description of Exercise:</label>
+            <input type="text" id="entryDescription" required>
 
-                <label for="entryValue">Calories Burned:</label>
-                <input type="number" id="entryValue" min="1" step="1" required>
+            <!-- Requires calories burned in whole-number increments. -->
+            <label for="entryValue">Calories Burned:</label>
+            <input type="number" id="entryValue" min="1" step="1" required>
 
+            <!-- Save the entry or cancel an edit. -->
             <div class="form-buttons">
                 <button type="submit" id="saveButton">Save Entry</button>
                 <button type="button" id="cancelButton" hidden>
@@ -40,17 +50,21 @@
             </div>
         </form>
 
+        <!-- Displays a status message and updates screen readers. -->
         <p id="message" role="status"></p>
 
         <h3>Exercise History</h3>
+        <!-- Filter saved entries by date or show all entries. -->
         <label for="filterDate">Filter by Date:</label>
         <div class="history-filter">
             <input type="date" id="filterDate">
             <button type="button" id="showAllButton">Show All</button>
         </div>
 
-        <p id= "historySummary"></p>
+        <!-- Display a summary of entry history. -->
+        <p id="historySummary"></p>
 
+        <!-- Container allows the history to be styled for smaller screens. -->
         <div class="table-container">
             <table>
                 <thead>
@@ -61,6 +75,7 @@
                         <th scope="col">Actions</th>
                     </tr>
                 </thead>
+                <!-- JavaScript inserts saved entries and their action buttons here. -->
                 <tbody id="historyBody"></tbody>
             </table>
         </div>
