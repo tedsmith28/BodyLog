@@ -1,16 +1,22 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
+    <!-- Adjusts layout of screen for various sizes. -->
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>BodyLog | Weight Log</title>
 
+    <!-- Loads CSS and runs JavaScript after HTML is loaded. -->
     <link rel="stylesheet" href="CSS/styles.css">
     <script src="JS/logs.js" defer></script>
 </head>
+
+<!-- Identifies this as the weight log for the shared JS file. -->
 <body data-log="weights">
     <header>
         <h1>BodyLog</h1>
+
+        <!-- Navigation links for each page. -->
         <nav>
             <a href="index.html">Dashboard</a>
             <a href="foodlog.html">Food Log</a>
@@ -22,13 +28,17 @@
         <h2>Weight Log</h2>
         <p>Log your weight for the selected date in pounds (lbs).</p>
 
+        <!-- Form used to add or edit an entry. -->
         <form id="logForm" class="log-form">
+            <!-- Requires a date. -->
             <label for="entryDate">Select a Date:</label>
             <input type="date" id="entryDate" required>
 
+            <!-- Requires a weight in increments of 0.1 pounds. -->
             <label for="entryValue">Weight (lbs):</label>
             <input type="number" id="entryValue" min="0.1" step="0.1" required>
 
+            <!-- Save the entry or cancel an edit. -->
             <div class="form-buttons">
                 <button type="submit" id="saveButton">Save Entry</button>
                 <button type="button" id="cancelButton" hidden>
@@ -37,17 +47,21 @@
             </div>
         </form>
 
+        <!-- Displays a status message and updates screen readers. -->
         <p id="message" role="status"></p>
 
         <h3>Weight History</h3>
+        <!-- Filter saved entries by date or show all entries. -->
         <label for="filterDate">Filter by Date:</label>
         <div class="history-filter">
             <input type="date" id="filterDate">
             <button type="button" id="showAllButton">Show All</button>
         </div>
 
-        <p id= "historySummary"></p>
+        <!-- Display a summary of entry history. -->
+        <p id="historySummary"></p>
 
+        <!-- Container allows the history to be styled for smaller screens. -->
         <div class="table-container">
             <table>
                 <thead>
@@ -57,6 +71,7 @@
                         <th scope="col">Actions</th>
                     </tr>
                 </thead>
+                <!-- JavaScript inserts saved entries and their action buttons here. -->
                 <tbody id="historyBody"></tbody>
             </table>
         </div>
