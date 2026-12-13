@@ -1,16 +1,20 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
+    <!-- Adjusts layout of screen for various sizes. -->
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>BodyLog | Dashboard</title>
 
+    <!-- Loads CSS and runs JavaScript after HTML is loaded. -->
     <link rel="stylesheet" href="CSS/styles.css">
     <script src="JS/dashboard.js" defer></script>
 </head>
 <body>
     <header>
         <h1>BodyLog</h1>
+
+        <!-- Navigation links for each page. -->
         <nav>
             <a href="index.html" class="active">Dashboard</a>
             <a href="foodlog.html">Food Log</a>
@@ -20,11 +24,18 @@
     </header>
     <main>
         <h2>Daily Overview</h2>
-        
+
+        <!-- Lets the user choose the data shown on the dashboard. -->
         <label for="dashboardDate">Select a Date:</label>
         <input type="date" id="dashboardDate">
+
+        <!-- Displays status messages and gives updates for screen readers. -->
         <p id="message" role="status"></p>
+
+        <!-- Button to clear data. -->
         <button type="button" id="clearDataButton">Clear All Data</button>
+
+        <!-- Shows consumed calories and gives a link to add food. -->
         <div class="dashboard-row">
             <section>
                 <h3>Calories Consumed</h3>
@@ -37,6 +48,7 @@
             </section>
         </div>
 
+        <!-- Shows current weight and gives a link to add weight. -->
         <div class="dashboard-row">
             <section>
                 <h3>Current Weight</h3>
@@ -49,6 +61,7 @@
             </section>
         </div>
 
+        <!-- Shows burned calories and gives a link to add exercies. -->
         <div class="dashboard-row">
             <section>
                 <h3>Calories Burned</h3>
